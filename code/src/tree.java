@@ -16,6 +16,10 @@ public class tree{
     public void split(){
         Queue<Node> Q = new ArrayDeque<>();
         Q.add(this.Root);
+        if(this.Root.getData() == null || this.Root.getData().length == 0){
+            this.Root.setExpand(false);
+            return;
+        }
         while(!Q.isEmpty()){
             Node current = Q.poll();
             // Check stopping condition.
@@ -250,4 +254,29 @@ public class tree{
             return 0;
         }
     }
+
+    public String toString(){
+    StringBuilder result = new StringBuilder();
+
+    Queue<Node> Q = new ArrayDeque<>();
+    Q.add(Root);
+
+    while(!Q.isEmpty()){
+        Node current = Q.poll();
+
+        result.append("Feature ID: ").append(current.getFeatureID())
+              .append(" | Threshold: ").append(current.getThreshold())
+              .append("\n");
+
+        if(current.getLeftChild() != null){
+            Q.add(current.getLeftChild());
+        }
+
+        if(current.getRightChild() != null){
+            Q.add(current.getRightChild());
+        }
+    }
+
+    return result.toString();
+}
 }

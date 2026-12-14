@@ -183,4 +183,8 @@ public class patientDataCompare {
         }
         return value;
     }
+
+    public void setHealthyData(patientData[] healthy){
+        this.healthyData = healthy;
+    }
 }

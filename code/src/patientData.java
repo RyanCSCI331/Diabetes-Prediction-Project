@@ -111,6 +111,9 @@ public class patientData {
             }else if(temp.getHbA1cLevel() > 25){
                 temp.setHbA1cLevel(25.0);
             }
+            if(temp.getSmokingHistory() == null){
+                temp.setSmokingHostory("No Info");
+            }
             if(!temp.getSmokingHistory().equals("Never") && !temp.getSmokingHistory().equals("unknown") && !temp.getSmokingHistory().equals("current") &&
                !temp.getSmokingHistory().equals("ever") && !temp.getSmokingHistory().equals("No Info") && !temp.getSmokingHistory().equals("Not Current") &&
                !temp.getSmokingHistory().equals("former")){
@@ -118,4 +121,15 @@ public class patientData {
             }
         return temp;
     }
+
+    public String toString(){
+    return "Age: " + age +
+           " | Hypertension: " + hypertension +
+           " | Heart Disease: " + heartDisease +
+           " | Smoking History: " + smokingHistory +
+           " | BMI: " + BMI +
+           " | HbA1c: " + HbA1cLevel +
+           " | Blood Glucose: " + bloodGlucose +
+           " | Diabetes: " + diabetes;
+}
 }

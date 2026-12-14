@@ -2,20 +2,17 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.Random;
 
-public class datasetManager<T> {
+public class datasetManager<T>{
     patientData[] Dataset;
     patientData data;
     patientData[] bootstrappedInfo;
-    HashSet<patientData> unique;
 
     public datasetManager(){
         this.Dataset = new patientData[100000];
         this.data = null;
         this.bootstrappedInfo = null;
-        this.unique = new HashSet<>();
     }
 
     public void setDataset(){
