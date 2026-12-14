@@ -302,5 +302,50 @@ temp[0] = patient;
 sim = temporary.compareData(patient);
 System.out.println("Similarity: "+sim);
 System.out.println("Diff List: "+temporary.getDifference());
+
+datasetManager manager = new datasetManager();
+manager.setDataset();
+
+// Separate the first 80,000 entries for training.
+patientData[] trainingData = new patientData[80000];
+
+for(int i = 0; i < 80000; i++){
+    trainingData[i] = manager.Dataset[i];
+}
+
+// Separate the last 20,000 entries for testing.
+patientData[] testingData = new patientData[20000];
+
+for(int i = 0; i < 20000; i++){
+    testingData[i] = manager.Dataset[i + 80000];
+}
+
+// Build the forest using only training data.
+testForest = new randomForest();
+testForest.buildForest(trainingData);
+
+// Test predictions against the actual labels.
+int correct = 0;
+
+for(int i = 0; i < testingData.length; i++){
+    testForest.setPredictData(testingData[i]);
+    int prediction = testForest.makePrediction(1);
+    if(prediction == testingData[i].getDiabetes()){
+        correct++;
+    }
+}
+
+double accuracy = (double) correct / testingData.length * 100;
+
+System.out.println("\nRandom Forest Accuracy Test");
+System.out.println("Correct predictions: " + correct + "/20000");
+System.out.println("Accuracy: " + accuracy + "%");
+
+if(accuracy >= 80){
+    System.out.println("PASSED: Accuracy is at least 80%.");
+}
+else{
+    System.out.println("FAILED: Accuracy is below 80%.");
+}
     }
 }
